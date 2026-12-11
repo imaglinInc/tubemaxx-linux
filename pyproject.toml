@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tubemaxx"
+version = "1.0.3"
+description = "Download Videos from Anywhere — native GTK4 Linux app"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+# GTK4/PyGObject come from the system (python3-gi, gir1.2-gtk-4.0);
+# they are intentionally not pip dependencies.
+dependencies = []
+
+[project.scripts]
+tubemaxx = "tubemaxx.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

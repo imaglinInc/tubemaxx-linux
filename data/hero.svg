@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="TubeMaxx hero">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#3730aa"/><stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <circle cx="600" cy="380" r="150" fill="#fff" opacity=".14"/>
+  <circle cx="600" cy="380" r="105" fill="#fff"/>
+  <path d="M560 320 L700 380 L560 440 Z" fill="#3730aa"/>
+  <text x="600" y="620" font-family="sans-serif" font-size="64" font-weight="800" fill="#fff" text-anchor="middle">TubeMaxx</text>
+  <text x="600" y="680" font-family="sans-serif" font-size="28" fill="#e0e7ff" text-anchor="middle">Download Videos from Anywhere</text>
+</svg>

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Remove the install-time backend environment with the package.
+set -e
+
+case "$1" in
+    remove|purge)
+        rm -rf /usr/lib/tubemaxx/venv
+        ;;
+esac
+
+exit 0

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>me.imaglin.TubeMaxx</id>
+  <name>TubeMaxx</name>
+  <summary>Download Videos from Anywhere</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      TubeMaxx is a YouTube downloader with a clean, modern GTK4 interface.
+      Paste a link, pick a format and quality, download. No account, no
+      login, no ads, no tracking.
+    </p>
+    <ul>
+      <li>Video up to 8K (4320p) — MP4, MKV and WEBM, up to 120 fps</li>
+      <li>Audio up to 320 kbps — MP3, M4A and FLAC</li>
+      <li>Single videos or whole playlists, with real size estimates</li>
+      <li>12 themes, from Violet to AMOLED</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">me.imaglin.TubeMaxx.desktop</launchable>
+  <url type="homepage">https://imaglin.me/</url>
+  <developer id="me.imaglin">
+    <name>IMAGLIN</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.3" date="2026-12-12">
+      <description><p>Primary buttons: removed the blurry glow shadow and vertically centred the button content.</p></description>
+    </release>
+    <release version="1.0.2" date="2026-12-12">
+      <description><p>UI layout now matches tubemaxx.app exactly: no blank scrolling, thumbnail/title overlap fixed, FAQ centred at 768px with fixed-width badges and chevron circles, downloads history grid, site container widths.</p></description>
+    </release>
+    <release version="1.0.1" date="2026-12-12">
+      <description><p>Fix: the private backend environment is now built at install time for your system Python, so the backend starts on Python 3.11-3.14 (previously "No module named uvicorn" on systems whose Python differed from the build machine).</p></description>
+    </release>
+    <release version="1.0.0" date="2026-12-12">
+      <description>
+        <p>First native GTK4 Linux release. The Tauri/React shell is gone;
+        the same UI is now built entirely from GTK4 components.</p>
+      </description>
+    </release>
+  </releases>
+</component>

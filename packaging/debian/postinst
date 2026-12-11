@@ -1,0 +1,35 @@
+#!/bin/sh
+# TubeMaxx post-install: build the private backend environment for the
+# *system* Python on this machine.
+#
+# Why at install time?  A venv built on the packager's machine only
+# works with that exact Python minor version (its packages live in
+# lib/python3.12/site-packages).  On a system with Python 3.13 the
+# backend then died with "No module named uvicorn".  The .deb therefore
+# ships wheels for Python 3.11-3.14 and creates the environment here,
+# offline.  Other Python versions fall back to downloading from PyPI.
+set -e
+
+VENV_DIRECTORY="${TUBEMAXX_VENV_DIRECTORY:-/usr/lib/tubemaxx/venv}"
+WHEELS_DIRECTORY="${TUBEMAXX_WHEELS_DIRECTORY:-/usr/share/tubemaxx/wheels}"
+REQUIREMENTS_FILE="${TUBEMAXX_REQUIREMENTS_FILE:-/usr/share/tubemaxx/backend-requirements.txt}"
+
+case "$1" in
+    configure)
+        echo "TubeMaxx: creating backend environment for $(python3 --version) ..."
+        rm -rf "$VENV_DIRECTORY"
+        mkdir -p "$(dirname "$VENV_DIRECTORY")"
+        # --system-site-packages so the UI can use the system GTK4
+        # bindings (python3-gi) from inside this environment.
+        python3 -m venv --system-site-packages "$VENV_DIRECTORY"
+        if ! "$VENV_DIRECTORY/bin/pip" install --quiet --no-index \
+                --find-links "$WHEELS_DIRECTORY" -r "$REQUIREMENTS_FILE"; then
+            echo "TubeMaxx: bundled wheels do not match this Python; downloading from PyPI ..."
+            "$VENV_DIRECTORY/bin/pip" install --quiet -r "$REQUIREMENTS_FILE"
+        fi
+        "$VENV_DIRECTORY/bin/python" -c "import uvicorn, yt_dlp"
+        echo "TubeMaxx: backend environment ready."
+        ;;
+esac
+
+exit 0

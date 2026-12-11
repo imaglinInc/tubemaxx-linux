@@ -1,0 +1,24 @@
+#!/bin/sh
+# TubeMaxx launcher (installed as /usr/bin/tubemaxx).
+# Uses the private Python environment created at install time when it
+# is healthy (it has FastAPI/yt-dlp and sees the system GTK4 bindings),
+# otherwise the system Python -- the app then reports the backend
+# problem in its banner instead of failing to open at all.
+set -eu
+
+TUBEMAXX_DATA_DIR="@DATADIR@/tubemaxx"
+TUBEMAXX_PYTHON_DIR="$TUBEMAXX_DATA_DIR/python"
+
+PYTHON_EXECUTABLE=python3
+for candidate_python in /usr/lib/tubemaxx/venv/bin/python "@LIBDIR@/tubemaxx/venv/bin/python"; do
+    if [ -x "$candidate_python" ] && "$candidate_python" -c "import gi, uvicorn" 2>/dev/null; then
+        PYTHON_EXECUTABLE="$candidate_python"
+        break
+    fi
+done
+
+PYTHONPATH="$TUBEMAXX_PYTHON_DIR${PYTHONPATH:+:$PYTHONPATH}"
+TUBEMAXX_ASSETS_DIR="$TUBEMAXX_DATA_DIR"
+export PYTHONPATH TUBEMAXX_ASSETS_DIR
+
+exec "$PYTHON_EXECUTABLE" -m tubemaxx.main "$@"

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=TubeMaxx
+GenericName=Video Downloader
+Comment=Download Videos from Anywhere — up to 8K video, 320 kbps audio
+Exec=tubemaxx
+Icon=me.imaglin.TubeMaxx
+Terminal=false
+Categories=Network;FileTransfer;
+Keywords=YouTube;download;video;audio;mp4;mp3;playlist;
+StartupNotify=true
+StartupWMClass=me.imaglin.TubeMaxx
